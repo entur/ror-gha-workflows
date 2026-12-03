@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.3](https://github.com/entur/ror-gha-workflows/compare/v1.4.2...v1.4.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* bump gha-security docker-scan to v2.19.0 ([01666f4](https://github.com/entur/ror-gha-workflows/commit/01666f4355c7b3f675154ef871f7b01aed1965bb))
+
 ## [1.4.2](https://github.com/entur/ror-gha-workflows/compare/v1.4.1...v1.4.2) (2026-11-10)
 
 
