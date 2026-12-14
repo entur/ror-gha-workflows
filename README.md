@@ -286,7 +286,7 @@ Releases come from release-please (`cd.yml`). Merging its release PR tags `vX.Y.
 
 ## License
 
-[Add your license here]
+Licensed under the EUPL-1.2. See [LICENSE.txt](LICENSE.txt).
 
 ## Contributing
 
