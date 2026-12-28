@@ -69,7 +69,7 @@ on:
 
 jobs:
   helm-lint:
-    uses: entur/gha-helm/.github/workflows/lint.yml@080c3d42794f3be06b42e3a81ff23a3a0e3b0235 # v2.1.0
+    uses: entur/gha-helm/.github/workflows/lint.yml@e3fd53158f88c53958b6e56eae9bc880e865c973 # v2.1.1
     with:
       environment: dev
       chart: helm/${{ inputs.app }}
@@ -97,7 +97,7 @@ jobs:
     concurrency:
       group: deploy-dev
       cancel-in-progress: false
-    uses: entur/gha-helm/.github/workflows/deploy.yml@080c3d42794f3be06b42e3a81ff23a3a0e3b0235 # v2.1.0
+    uses: entur/gha-helm/.github/workflows/deploy.yml@e3fd53158f88c53958b6e56eae9bc880e865c973 # v2.1.1
     with:
       environment: dev
       image: ${{ inputs.app }}:${{ needs.image.outputs.tag }}
@@ -124,7 +124,7 @@ jobs:
     concurrency:
       group: deploy-tst
       cancel-in-progress: false
-    uses: entur/gha-helm/.github/workflows/deploy.yml@080c3d42794f3be06b42e3a81ff23a3a0e3b0235 # v2.1.0
+    uses: entur/gha-helm/.github/workflows/deploy.yml@e3fd53158f88c53958b6e56eae9bc880e865c973 # v2.1.1
     with:
       environment: tst
       image: ${{ inputs.app }}:${{ needs.image.outputs.tag }}
@@ -151,7 +151,7 @@ jobs:
     concurrency:
       group: deploy-prd
       cancel-in-progress: false
-    uses: entur/gha-helm/.github/workflows/deploy.yml@080c3d42794f3be06b42e3a81ff23a3a0e3b0235 # v2.1.0
+    uses: entur/gha-helm/.github/workflows/deploy.yml@e3fd53158f88c53958b6e56eae9bc880e865c973 # v2.1.1
     with:
       environment: prd
       image: ${{ inputs.app }}:${{ needs.image.outputs.tag }}
@@ -171,7 +171,7 @@ jobs:
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
     steps:
       - if: env.SLACK_WEBHOOK_URL != ''
-        uses: slackapi/slack-github-action@dcb1066f776dd043e64d0e8ba94ca15cc7e1875d # v4.0.0
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
         with:
           webhook: ${{ secrets.SLACK_WEBHOOK_URL }}
           webhook-type: incoming-webhook
