@@ -28,6 +28,12 @@ it into GAR, for callers with their own deploy steps (geocoder).
 
 Releases come from release-please (`cd.yml`). Merging its release PR tags `vX.Y.Z` and moves `vX` and `vX.Y` to the same commit, so callers can use `@v1`. Don't push version tags by hand: release-please then fails on the existing tag, and `v1` stays behind.
 
+To release:
+
+1. Merge a `fix:` (patch) or `feat:` (minor) commit to `main`. `chore:` and `docs:` commits do not start a release.
+2. release-please opens or updates the PR "chore(main): release X.Y.Z".
+3. Merge that PR as an admin, with **Merge without waiting for requirements**. The Actions token opens the PR, so no PR workflow runs on it, and `actionlint` never reports. The PR only changes `CHANGELOG.md`, and each commit in it passed `actionlint` in its own PR.
+
 Dependabot updates the actions that the workflows and composite actions use. A PR must pass `actionlint`.
 
 ## License
