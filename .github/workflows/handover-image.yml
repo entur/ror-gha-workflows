@@ -85,7 +85,7 @@ jobs:
     steps:
       # GAR read for the helm-only path.
       - if: inputs.run_id == '' && inputs.image_tag == ''
-        uses: entur/gha-meta/.github/actions/docker-auth@6c3e7e5d82293ef2bd28c99513be0c2776b941cf # v1.10.0
+        uses: entur/gha-meta/.github/actions/docker-auth@v1
         with:
           cloud_provider: gcp
           gcp_workload_identity_provider: ${{ vars.CI_WORKLOAD_IDENTITY_PROVIDER }}
@@ -204,13 +204,13 @@ jobs:
 
   scan:
     needs: [resolve, fetch]
-    uses: entur/gha-security/.github/workflows/docker-scan.yml@8cee9dda53d59d57b86483357f3ebc50d3ed99f3 # v2.19.0
+    uses: entur/gha-security/.github/workflows/docker-scan.yml@v2
     with:
       image_artifact: ${{ needs.resolve.outputs.image }}
 
   docker-push:
     needs: [resolve, fetch, scan]
-    uses: entur/gha-docker/.github/workflows/push.yml@a1d476b895a271d0fe8557f1b763529b64fb0554 # v1.14.0
+    uses: entur/gha-docker/.github/workflows/push.yml@v1
     with:
       image_name: ${{ needs.resolve.outputs.image }}
       image_tag: ${{ needs.resolve.outputs.tag }}
