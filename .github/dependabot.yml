@@ -22,8 +22,10 @@ updates:
     cooldown:
       default-days: 4
       exclude: ["entur/*"]
+    # Not "chore" as in other repos: callers use the pins here, so a bump must
+    # start a release.
     commit-message:
-      prefix: "chore"
+      prefix: "fix"
       include: "scope"
 
   #   - package-ecosystem: "gradle"
