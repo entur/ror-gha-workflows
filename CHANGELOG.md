@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.4](https://github.com/entur/ror-gha-workflows/compare/v1.4.3...v1.4.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* release dependency updates ([#13](https://github.com/entur/ror-gha-workflows/issues/13)) ([ef17301](https://github.com/entur/ror-gha-workflows/commit/ef1730100e3bc16c80ed85087e6c441e00cd5c71))
+
 ## [1.4.3](https://github.com/entur/ror-gha-workflows/compare/v1.4.2...v1.4.3) (2026-12-03)
 
 
