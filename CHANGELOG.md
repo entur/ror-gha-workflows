@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.5](https://github.com/entur/ror-gha-workflows/compare/v1.4.4...v1.4.5) (2026-12-30)
+
+
+### Bug Fixes
+
+* use major tags for entur workflows ([#15](https://github.com/entur/ror-gha-workflows/issues/15)) ([e3c7c9c](https://github.com/entur/ror-gha-workflows/commit/e3c7c9cbb325b428ba169d57232a8290f0d00256))
+
 ## [1.4.4](https://github.com/entur/ror-gha-workflows/compare/v1.4.3...v1.4.4) (2026-12-30)
 
 
