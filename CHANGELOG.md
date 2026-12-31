@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/entur/ror-gha-workflows/compare/v1.4.5...v1.5.0) (2026-12-31)
+
+
+### Features
+
+* add handover-trigger workflow ([#18](https://github.com/entur/ror-gha-workflows/issues/18)) ([5b6030e](https://github.com/entur/ror-gha-workflows/commit/5b6030e0c1309e7d61b7bff22cf88f5fc851bfd9))
+
 ## [1.4.5](https://github.com/entur/ror-gha-workflows/compare/v1.4.4...v1.4.5) (2026-12-30)
 
 
