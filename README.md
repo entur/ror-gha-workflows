@@ -32,7 +32,7 @@ To release:
 
 1. Merge a `fix:` (patch) or `feat:` (minor) commit to `main`. `chore:` and `docs:` commits do not start a release.
 2. release-please opens or updates the PR "chore(main): release X.Y.Z".
-3. Merge that PR as an admin, with **Merge without waiting for requirements**. The Actions token opens the PR, so no PR workflow runs on it, and `actionlint` never reports. The PR only changes `CHANGELOG.md`, and each commit in it passed `actionlint` in its own PR.
+3. In that PR, select **Approve workflows to run**. The Actions token opens the PR, so `actionlint` waits for this approval. Merge the PR when `actionlint` passes.
 
 Dependabot updates the actions that the workflows and composite actions use. A PR must pass `actionlint`.
 
