@@ -11,6 +11,7 @@ Reusable GitHub Actions workflows and composite actions for team RoR. Other repo
 ├── workflows/
 │   ├── deploy-handover.yml    # REUSABLE: image from a public app repo -> GAR -> dev/tst/prd
 │   ├── handover-image.yml     # REUSABLE: the image half of deploy-handover.yml
+│   ├── handover-trigger.yml   # REUSABLE: the app side, dispatches to <app>-deployment-config
 │   ├── actionlint.yml         # PR check
 │   └── cd.yml                 # release-please
 ├── actions/
