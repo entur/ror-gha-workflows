@@ -1,0 +1,63 @@
+name: RoR/Deploy/Handover trigger
+
+# The app side of deploy-handover.yml and handover-image.yml: asks the app's
+# internal deployment-config repo to deploy the image this run built. Call it
+# last in the workflow that builds the image:
+#
+#   trigger-deploy:
+#     needs: [gradle-build, lint, docker-build]
+#     permissions:
+#       id-token: write
+#     uses: entur/ror-gha-workflows/.github/workflows/handover-trigger.yml@v1
+#
+# Does nothing except on push to main. The receiver needs:
+#   - a public app repo
+#   - an artifact in this run named after the image, holding <image>.tar
+#     (gha-docker's build.yml makes it)
+#   - the calling workflow in its .github/dispatch_allowlist.yaml
+#   - source_workflow set, if the calling workflow isn't build.yml
+
+on:
+  workflow_call:
+    inputs:
+      target_repository:
+        description: "Repo that deploys the image (default: <this repo>-deployment-config)"
+        type: string
+        default: ""
+      workflow_type:
+        description: "Workflow type in the target repo's dispatch_allowlist.yaml"
+        type: string
+        default: "deploy"
+      deploy_workflow:
+        description: "Workflow file in the target repo, for the link"
+        type: string
+        default: "deploy.yml"
+      run_title:
+        description: "Deploy run title before 'run <id>', for the link (default: Deploy <this repo>)"
+        type: string
+        default: ""
+
+jobs:
+  # Success means the dispatch was accepted, not that the deploy succeeded.
+  dispatch:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository_owner == 'entur'
+    permissions:
+      id-token: write
+    uses: entur/gha-workflow-dispatch/.github/workflows/dispatch.yml@v1
+    with:
+      workflow_type: ${{ inputs.workflow_type }}
+      target_repository: ${{ inputs.target_repository || format('{0}-deployment-config', github.repository) }}
+
+  # The dispatcher returns no URL.
+  deploy-link:
+    needs: dispatch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - env:
+          TARGET: ${{ inputs.target_repository || format('{0}-deployment-config', github.repository) }}
+          DEPLOY_WORKFLOW: ${{ inputs.deploy_workflow }}
+          RUN_TITLE: ${{ inputs.run_title || format('Deploy {0}', github.event.repository.name) }}
+        run: |
+          echo "Dispatch accepted. Look for \"$RUN_TITLE run $GITHUB_RUN_ID\" in https://github.com/$TARGET/actions/workflows/$DEPLOY_WORKFLOW" | tee -a "$GITHUB_STEP_SUMMARY"

@@ -6,6 +6,7 @@ Reusable GitHub Actions workflows and composite actions for team RoR.
 |------|--------------|---------|
 | `.github/workflows/deploy-handover.yml` | Deploys an image built in a public app repo from its internal `<app>-deployment-config` repo | anzu, github-slack-bridge, poiman, servicelinker |
 | `.github/workflows/handover-image.yml` | The first half of `deploy-handover.yml`: picks the image and gets it into GAR | geocoder, smart-avvik |
+| `.github/workflows/handover-trigger.yml` | The app side: asks `<app>-deployment-config` to deploy the image the run built | none yet |
 | `.github/actions/gradle-cache` | Sets up Java and caches Gradle dependencies | geocoder, servicelinker |
 | `.github/actions/jreleaser-release` | Publishes a Maven release to Maven Central with JReleaser | netex-java-model `v2.0.x` branches |
 
@@ -23,6 +24,9 @@ failure alerts and passes it with `secrets: inherit`.
 
 `handover-image.yml` is the first half on its own: it picks the image and gets
 it into GAR, for callers with their own deploy steps (geocoder).
+
+`handover-trigger.yml` is the other end: the app calls it after its image build
+to start the deploy.
 
 ## Versioning
 
